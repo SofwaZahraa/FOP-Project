@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI MCQ Quiz Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">🧠</div>
+            <div>
+                <h2>AI MCQ Quiz Generator</h2>
+                <p>Study smarter with AI</p>
+            </div>
+        </div>
+
+        <h3 class="section-heading">SOURCES</h3>
+
+        <section class="card">
+            <h4>LEARNING MATERIALS</h4>
+
+            <textarea
+                id="learningMaterial"
+                placeholder="Paste your study notes or learning text here..."
+            ></textarea>
+
+            <label for="fileUpload" class="upload-button">
+                📄 Upload TXT File
+            </label>
+
+            <input
+                type="file"
+                id="fileUpload"
+                accept=".txt"
+                hidden
+            >
+        </section>
+
+        <section class="card configuration">
+            <h3>CONFIGURATION</h3>
+
+            <label for="subject">SUBJECT</label>
+
+            <select id="subject">
+                <option>Biology</option>
+                <option>Chemistry</option>
+                <option>Physics</option>
+                <option>Mathematics</option>
+                <option>Computer Science</option>
+                <option>History</option>
+                <option>Geography</option>
+                <option>Other</option>
+            </select>
+
+            <label>DIFFICULTY</label>
+
+            <div class="difficulty-options">
+                <button type="button" class="difficulty"
+                    data-level="Easy">Easy</button>
+                <button type="button" class="difficulty active"
+                    data-level="Medium">Medium</button>
+                <button type="button" class="difficulty"
+                    data-level="Hard">Hard</button>
+            </div>
+
+            <label for="questionCount">QUESTIONS (1–20)</label>
+
+            <input
+                type="number"
+                id="questionCount"
+                min="1"
+                max="20"
+                value="5"
+            >
+        </section>
+
+        <button id="generateButton" class="generate-button">
+            ✨ Generate Quiz
+        </button>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <section class="welcome-card">
+            <h1>Welcome to AI MCQ Quiz Generator</h1>
+            <p>
+                Transform your learning materials into
+                interactive quizzes.
+            </p>
+        </section>
+
+        <section class="quiz-card">
+
+            <div class="quiz-header">
+                <h2>Your Quiz</h2>
+                <p id="quizStatus">
+                    Your generated questions will appear here.
+                </p>
+            </div>
+
+            <div id="quizContent" class="quiz-content">
+                <div class="empty-state">
+                    <div class="empty-icon">📚</div>
+                    <h2>Ready to learn?</h2>
+                    <p>
+                        Enter your learning materials and
+                        click Generate Quiz to begin.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
