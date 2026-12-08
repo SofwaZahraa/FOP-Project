@@ -22,7 +22,9 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 public class WebServer {
-    private static final int PORT = 8080;
+    private static final int PORT = Integer.parseInt(
+        System.getenv().getOrDefault("PORT", "8080")
+    );
 
     public static void main(String[] args) throws Exception {
 
