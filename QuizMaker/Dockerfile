@@ -11,4 +11,4 @@ RUN ant clean jar
 
 EXPOSE 8080
 
-CMD ["sh", "-c", "java -cp 'dist/QuizMaker.jar:lib/*' quizmaker.Main"]
+CMD ["sh", "-c", "java -cp 'build/classes:dist/QuizMaker.jar:lib/*' quizmaker.Main"]
